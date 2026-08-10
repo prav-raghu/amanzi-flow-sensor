@@ -67,3 +67,9 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Local SQLite buffer (per-device runtime state, never checked in)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal

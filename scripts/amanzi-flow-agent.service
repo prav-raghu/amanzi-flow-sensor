@@ -1,0 +1,23 @@
+[Unit]
+Description=Amanzi water leak/burst detection agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/amanzi_agent --config /etc/amanzi/agent.ini
+Restart=on-failure
+RestartSec=5
+# Buffered SQLite state and any GPIO chardev access - adjust the user/group
+# and device ACLs for your deployment rather than running as root.
+User=amanzi
+Group=amanzi
+WorkingDirectory=/var/lib/amanzi
+StateDirectory=amanzi
+
+# Runs as an unprivileged service by default; if using the gpiod backend on
+# a Raspberry Pi, add the service user to the `gpio` group (or set
+# SupplementaryGroups=gpio here) instead of granting broader privileges.
+
+[Install]
+WantedBy=multi-user.target
