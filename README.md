@@ -1,4 +1,12 @@
-# amanzi-flow-sensor
+# Amanzi Flow Sensor
+
+<p align="left">
+  <img
+    src="https://res.cloudinary.com/dbqg2azyd/image/upload/v1786455924/2328cb6b-e021-445e-9f8a-75c769952215.png"
+    alt="Amanzi Flow Sensor"
+    width="250"
+  />
+</p>
 
 Water leak/burst detection agent for a mains-line flow sensor. Buffers every
 reading locally first, runs leak/burst detection against that buffer, and
